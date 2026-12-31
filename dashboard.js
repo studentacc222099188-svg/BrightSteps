@@ -11,6 +11,93 @@ const addButton = document.getElementById('add-button');
 const logoutButton = document.getElementById('logout-button');
 
 let currentUser = null;
+function createEditForm(child) {
+  const form = document.createElement('form');
+  form.style.marginTop = '15px';
+  form.hidden = true;
+
+  const nameLabel = document.createElement('label');
+  nameLabel.textContent = 'Child name';
+
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.value = child.display_name;
+  nameInput.required = true;
+  nameInput.maxLength = 60;
+  nameInput.style.display = 'block';
+  nameInput.style.width = '100%';
+  nameInput.style.margin = '8px 0 14px';
+  nameInput.style.padding = '10px';
+
+  const ageLabel = document.createElement('label');
+  ageLabel.textContent = 'Age group';
+
+  const ageSelect = childAge.cloneNode(true);
+  ageSelect.value = child.age_group;
+  ageSelect.style.display = 'block';
+  ageSelect.style.width = '100%';
+  ageSelect.style.margin = '8px 0 14px';
+  ageSelect.style.padding = '10px';
+
+  const saveButton = document.createElement('button');
+  saveButton.type = 'submit';
+  saveButton.textContent = 'Save changes';
+
+  const cancelButton = document.createElement('button');
+  cancelButton.type = 'button';
+  cancelButton.textContent = 'Cancel';
+  cancelButton.style.marginLeft = '10px';
+
+  cancelButton.addEventListener('click', () => {
+    form.hidden = true;
+  });
+
+  form.append(
+    nameLabel,
+    nameInput,
+    ageLabel,
+    ageSelect,
+    saveButton,
+    cancelButton
+  );
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const newName = nameInput.value.trim();
+    const newAgeGroup = ageSelect.value;
+
+    if (!newName || !newAgeGroup) {
+      showStatus('Please enter a name and choose an age group.', true);
+      return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = 'Saving...';
+
+    const { error } = await supabase
+      .from('child_profiles')
+      .update({
+        display_name: newName,
+        age_group: newAgeGroup
+      })
+      .eq('id', child.id)
+      .eq('parent_id', currentUser.id);
+
+    saveButton.disabled = false;
+    saveButton.textContent = 'Save changes';
+
+    if (error) {
+      showStatus('Could not update profile: ' + error.message, true);
+      return;
+    }
+
+    showStatus('Child profile updated successfully! 🌟');
+    await loadChildren();
+  });
+
+  return form;
+}
 
 function showStatus(message, isError = false) {
   statusMessage.textContent = message;
@@ -55,7 +142,20 @@ async function loadChildren() {
     progress.textContent = 'Loading learning progress...';
 
     card.append(heading, age, progress);
-    childrenList.appendChild(card);
+
+const editButton = document.createElement('button');
+editButton.type = 'button';
+editButton.textContent = '✏️ Edit profile';
+editButton.style.marginTop = '12px';
+
+const editForm = createEditForm(child);
+
+editButton.addEventListener('click', () => {
+  editForm.hidden = !editForm.hidden;
+});
+
+card.append(editButton, editForm);
+childrenList.appendChild(card);
 
     const { data: results, error: progressError } = await supabase
       .from('learning_progress')
