@@ -1,0 +1,21 @@
+{
+  "name": "brightsteps_learning_games",
+  "version": "1.0.0",
+  "description": "This is a responsive front-end prototype for BrightSteps, a playful multilingual learning platform for children ages 3–12.",
+  "main": "app.js",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

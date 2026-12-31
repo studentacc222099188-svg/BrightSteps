@@ -1,0 +1,248 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --purple: #7052d9;
+  --purple-dark: #6045bd;
+  --pink: #e879bd;
+  --text: #26324a;
+  --muted: #68748a;
+  --card: #ffffff;
+  --border: #e9e4f6;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #e9f8ff, #fff4e8, #f5edff);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 3px 20px rgba(30,40,70,.07);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  color: var(--purple-dark);
+  font-size: 27px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: -.8px;
+}
+
+.logout-button {
+  background: #eee9ff;
+  color: var(--purple-dark);
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.logout-button:hover {
+  background: #ded5ff;
+  transform: translateY(-2px);
+}
+
+.dashboard {
+  width: min(100% - 32px, 1000px);
+  margin: 40px auto;
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 30px;
+  padding: 15px 5px;
+}
+
+.owl {
+  font-size: 75px;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,.08));
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(25px, 4vw, 36px);
+  color: #45338e;
+}
+
+.welcome p,
+.panel > p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.parent-email {
+  font-size: 13px;
+}
+
+.panel {
+  background: var(--card);
+  padding: 30px;
+  margin-bottom: 24px;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(48,54,95,.08);
+  border: 1px solid rgba(255,255,255,.8);
+}
+
+.panel h2 {
+  color: #493795;
+  margin-top: 0;
+  font-size: 23px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d6dbea;
+  border-radius: 12px;
+  font-size: 16px;
+  background: white;
+  transition: .2s;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #8a71ed;
+  border-color: transparent;
+}
+
+#add-button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(110deg, #7052d9, #9b64db);
+  color: white;
+  border: 0;
+  border-radius: 13px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(112,82,217,.25);
+}
+
+#add-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#status-message {
+  overflow-wrap: anywhere;
+}
+
+.child-card {
+  padding: 23px;
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #faf8ff);
+  box-shadow: 0 5px 18px rgba(48,54,95,.05);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.child-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(48,54,95,.10);
+}
+
+.child-card h3 {
+  margin: 0 0 12px;
+  color: var(--purple-dark);
+  font-size: 21px;
+}
+
+.child-card p {
+  margin: 9px 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.child-card h4 {
+  color: #493795;
+  font-size: 16px;
+}
+
+.child-card > div {
+  line-height: 1.7;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-link {
+  display: block;
+  margin-top: 20px;
+  padding: 16px;
+  background: linear-gradient(110deg, #7052d9, #9b64db);
+  color: white;
+  border-radius: 13px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.dashboard-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(112,82,217,.2);
+}
+
+@media (max-width: 550px) {
+  .topbar {
+    padding: 15px 5%;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .welcome {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .owl {
+    font-size: 48px;
+  }
+
+  .panel {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .child-card {
+    padding: 17px;
+  }
+}

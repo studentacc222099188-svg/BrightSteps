@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7139d8"><title>Learning Games — BrightSteps</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="games.css">
+</head>
+<body class="games-page">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/brightsteps-logo.png" alt="BrightSteps home"></a><nav><a href="index.html#subjects">Subjects</a><a href="games.html" aria-current="page">Learning games</a></nav><div class="top-actions"><label class="language-label" for="gameLanguage">🌐</label>
+<select id="gameLanguage" aria-label="Choose language">
+  <option value="en">🇬🇧 English</option>
+  <option value="de">🇩🇪 Deutsch</option>
+  <option value="fr">🇫🇷 Français</option>
+  <option value="es">🇪🇸 Español</option>
+</select>
+<a class="parent-link" href="index.html#parents">For parents</a></div></header>
+<main class="game-shell">
+  <a class="back-link" href="index.html">← Back to BrightSteps</a>
+  <section class="game-welcome"><div><span class="eyebrow">LEARN • PLAY • GROW</span><h1>Your learning<br><em>adventure starts now!</em></h1><p>Choose your age group and a subject. Every correct answer earns a star!</p></div><img src="assets/brightsteps-owl-mascot.png" alt="BrightSteps owl mascot"></section>
+  <section class="game-controls panel"><div class="control-group"><label for="ageSelect">Your learning level</label><select id="ageSelect"><option value="young">Little Explorers · Ages 3–5</option><option value="middle" selected>Young Learners · Ages 6–8</option><option value="older">Smart Explorers · Ages 9–12</option></select></div><div class="control-group"><label for="subjectSelect">Choose a subject</label><select id="subjectSelect"><option value="maths">🔢 Maths</option><option value="english">📚 English</option></select></div><div class="score-pill">⭐ <strong id="score">0</strong><span>stars</span></div></section>
+  <section class="play-layout" id="playLayout"><article class="play-card panel"><div class="play-top"><div><span class="eyebrow" id="lessonLabel">MATHS MISSION</span><h2 id="lessonTitle">Number explorers</h2></div><span class="question-count" id="questionCount">1 / 5</span></div><div class="progress-track"><div id="progressFill"></div></div><div class="question-area"><div class="question-emoji" id="questionEmoji">🧩</div><h3 id="questionText">Let's solve a puzzle!</h3><p id="questionHint">Choose the best answer.</p><div class="option-grid" id="options"></div><div id="feedback" class="game-feedback" role="status" aria-live="polite"></div><button id="nextButton" class="primary-btn next-btn" disabled>Next question →</button></div></article>
+  <aside class="side-card panel"><div class="side-mascot">🦉</div><h3 id="coachTitle">You've got this!</h3><p id="coachText">Take your time. Learning is an adventure, and every try helps your brain grow.</p><div class="mini-stat"><span>✨</span><div><strong id="correctCount">0</strong><small>correct answers</small></div></div><div class="mini-stat"><span>🎯</span><div><strong id="streakCount">0</strong><small>in a row</small></div></div><div class="safety-note">💜 This demo keeps your game score only in this browser session. No account or personal details are needed.</div></aside></section>
+  <section id="resultPanel" class="result-panel panel" hidden><div class="result-icon">🎉</div><span class="eyebrow">MISSION COMPLETE</span><h2 id="resultTitle">You did it!</h2><p id="resultText">You finished your learning adventure.</p><div class="result-stars" id="resultStars">⭐ ⭐ ⭐</div><button id="restartButton" class="primary-btn">Play again ↻</button> <a class="secondary-btn" href="index.html">Back to home</a></section>
+</main><footer><img src="assets/brightsteps-logo.png" alt="BrightSteps"><span>Learn • Play • Grow — Every step is a bright step.</span><span>© BrightSteps concept</span></footer><script type="module" src="games.js"></script>
+</body></html>

@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrightSteps Kids Home</title>
+  <link rel="stylesheet" href="kids-home.css">
+</head>
+
+<body>
+  <header class="kids-header">
+    <a class="brand" href="children.html">🌈 BrightSteps</a>
+    <button id="back-button">← Back</button>
+  </header>
+
+  <main class="kids-container">
+
+    <section class="welcome-card">
+      <div>
+        <p class="welcome-small">WELCOME TO YOUR LEARNING WORLD!</p>
+        <h1>Hello, <span id="child-name">Super Learner</span>! 👋</h1>
+        <p>Are you ready to learn, play and earn stars?</p>
+      </div>
+      <div class="owl">🦉</div>
+    </section>
+
+    <section class="stars-card">
+      <div class="star-icon">⭐</div>
+      <div>
+        <p>Your Star Collection</p>
+        <h2 id="star-count">0 Stars</h2>
+      </div>
+    </section>
+
+<section class="progress-section">
+  <h2>📊 My Learning Progress</h2>
+  <p>Look how much you've learned!</p>
+
+  <div class="progress-grid">
+    <div class="progress-card">
+      <div class="progress-icon">🎮</div>
+      <h3 id="games-completed">0</h3>
+      <p>Games completed</p>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-icon">🎯</div>
+      <h3 id="correct-answers">0</h3>
+      <p>Correct answers</p>
+    </div>
+  </div>
+
+  <div class="subject-progress">
+    <h3>🧮 Maths</h3>
+    <div class="progress-track">
+      <div id="maths-progress" class="progress-fill maths-fill"></div>
+    </div>
+    <p id="maths-percentage">Not started yet</p>
+  </div>
+
+  <div class="subject-progress">
+    <h3>📚 English</h3>
+    <div class="progress-track">
+      <div id="english-progress" class="progress-fill english-fill"></div>
+    </div>
+    <p id="english-percentage">Not started yet</p>
+  </div>
+</section>
+
+
+    <section class="games-section">
+      <h2>🎮 Choose Your Adventure</h2>
+      <p>What would you like to learn today?</p>
+
+      <div class="games-grid">
+        <a href="games.html?subject=maths" class="game-card maths-card">
+          <div class="game-icon">🧮</div>
+          <h3>Maths Adventure</h3>
+          <p>Numbers, counting and puzzles!</p>
+          <span>PLAY NOW →</span>
+        </a>
+
+        <a href="games.html?subject=english" class="game-card english-card">
+          <div class="game-icon">📚</div>
+          <h3>English Adventure</h3>
+          <p>Words, letters and reading!</p>
+          <span>PLAY NOW →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="achievement-section">
+      <h2>🏅 My Achievements</h2>
+      <div id="achievements" class="achievement-list">
+        Loading your achievements...
+      </div>
+    </section>
+
+<section class="streak-section">
+  <h2>🔥 My Daily Streak</h2>
+  <p>Keep learning every day and grow your streak!</p>
+
+  <div class="streak-card">
+    <div class="streak-fire">🔥</div>
+    <h3 id="streak-count">0 Days</h3>
+    <p>Consecutive learning days</p>
+
+    <div id="streak-message">
+      Start learning today!
+    </div>
+  </div>
+
+  <h3>🏆 Streak Badges</h3>
+
+  <div class="streak-badges">
+    <div class="streak-badge" id="streak-1">
+      🌱
+      <strong>First Steps</strong>
+      <span>1 day</span>
+    </div>
+
+    <div class="streak-badge" id="streak-3">
+      🥉
+      <strong>Little Champion</strong>
+      <span>3 days</span>
+    </div>
+
+    <div class="streak-badge" id="streak-7">
+      🏆
+      <strong>Super Learner</strong>
+      <span>7 days</span>
+    </div>
+
+    <div class="streak-badge" id="streak-30">
+      👑
+      <strong>BrightSteps Legend</strong>
+      <span>30 days</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="shop-section">
+  <h2>🎁 My Star Shop</h2>
+  <p>Spend your stars and unlock special rewards!</p>
+
+  <div class="reward-grid">
+
+    <article class="reward-card">
+      <div class="reward-icon">🦄</div>
+      <h3>Magic Unicorn</h3>
+      <p>20 ⭐</p>
+      <button class="reward-button" data-reward="unicorn">
+        Unlock Reward
+      </button>
+      <span class="reward-status" id="status-unicorn"></span>
+    </article>
+
+    <article class="reward-card">
+      <div class="reward-icon">🚀</div>
+      <h3>Space Explorer</h3>
+      <p>30 ⭐</p>
+      <button class="reward-button" data-reward="space">
+        Unlock Reward
+      </button>
+      <span class="reward-status" id="status-space"></span>
+    </article>
+
+    <article class="reward-card">
+      <div class="reward-icon">👑</div>
+      <h3>Learning Crown</h3>
+      <p>50 ⭐</p>
+      <button class="reward-button" data-reward="crown">
+        Unlock Reward
+      </button>
+      <span class="reward-status" id="status-crown"></span>
+    </article>
+
+    <article class="reward-card">
+      <div class="reward-icon">🐉</div>
+      <h3>Dragon Friend</h3>
+      <p>100 ⭐</p>
+      <button class="reward-button" data-reward="dragon">
+        Unlock Reward
+      </button>
+      <span class="reward-status" id="status-dragon"></span>
+    </article>
+
+  </div>
+
+  <p id="shop-message" aria-live="polite"></p>
+</section>
+
+
+  </main>
+
+  <footer>
+    Made with 💜 for curious little minds.
+    <br>© BrightSteps
+  </footer>
+
+  <script type="module" src="kids-home.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BrightSteps makes learning fun with playful lessons, games and challenges for children ages 3–12.">
+  <meta name="theme-color" content="#6d35d6">
+  <title>BrightSteps — Learn • Play • Grow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="BrightSteps home">
+      <img src="assets/brightsteps-logo.png" alt="BrightSteps logo">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#subjects" data-i18n="navSubjects">Subjects</a>
+      <a href="games.html">Play games</a>
+      <a href="#challenge" data-i18n="navChallenge">Daily challenge</a>
+      <a href="#rewards" data-i18n="navRewards">Rewards</a>
+    </nav>
+    <div class="top-actions">
+      <label class="language-label" for="language">🌐</label>
+      <select id="language" aria-label="Choose language">
+        <option value="en">English</option><option value="de">Deutsch</option>
+        <option value="fr">Français</option><option value="es">Español</option>
+      </select>
+      <a class="parent-link" href="#parents" data-i18n="parent">For parents</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">A little learning. A lot of magic.</span>
+        <h1><span data-i18n="headline1">A brighter future</span><br><em data-i18n="headline2">starts here!</em></h1>
+        <p data-i18n="intro">Explore new skills, play exciting learning games and celebrate every little win.</p>
+        <a class="primary-btn" href="games.html" data-i18n="start">Start learning</a>
+        <div class="trust-line"><span>⭐</span> <span data-i18n="trust">Made for curious minds ages 3–12</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="sunburst"></div>
+        <img src="assets/brightsteps-owl-mascot.png" alt="BrightSteps' friendly owl mascot wearing a graduation cap">
+        <div class="speech-bubble" data-i18n="owlSpeech">You can do it!</div>
+        <span class="float-star star-one">✦</span><span class="float-star star-two">★</span>
+      </div>
+    </section>
+
+    <section class="age-strip" aria-label="Choose age group">
+      <div><strong data-i18n="choosePath">Choose your learning path</strong><span data-i18n="ageHelp">Activities that grow with you</span></div>
+      <div class="age-options">
+        <button class="age-btn" data-age="3–5">🌱 <span>3–5</span></button>
+        <button class="age-btn active" data-age="6–8">🚀 <span>6–8</span></button>
+        <button class="age-btn" data-age="9–12">🧠 <span>9–12</span></button>
+      </div>
+    </section>
+
+    <section class="section" id="subjects">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="explore">Explore and discover</span><h2 data-i18n="subjectsTitle">What shall we learn today?</h2></div>
+        <span class="section-note" data-i18n="pickSubject">Pick a subject to begin</span>
+      </div>
+      <div class="subject-grid">
+        <button class="subject-card blue" data-subject="English"><span class="subject-icon">📚</span><strong data-i18n="english">English</strong><small data-i18n="englishDesc">Words, stories & spelling</small><span class="card-arrow">↗</span></button>
+        <button class="subject-card green" data-subject="Maths"><span class="subject-icon">🔢</span><strong data-i18n="maths">Maths</strong><small data-i18n="mathsDesc">Numbers, patterns & puzzles</small><span class="card-arrow">↗</span></button>
+        <button class="subject-card orange" data-subject="Science"><span class="subject-icon">🔬</span><strong data-i18n="science">Science</strong><small data-i18n="scienceDesc">Nature, space & discovery</small><span class="card-arrow">↗</span></button>
+        <button class="subject-card purple" data-subject="Geography"><span class="subject-icon">🌍</span><strong data-i18n="geography">Geography</strong><small data-i18n="geographyDesc">Our amazing world</small><span class="card-arrow">↗</span></button>
+        <button class="subject-card teal" data-subject="History"><span class="subject-icon">🏛️</span><strong data-i18n="history">History</strong><small data-i18n="historyDesc">People, places & the past</small><span class="card-arrow">↗</span></button>
+        <button class="subject-card pink" data-subject="Creative"><span class="subject-icon">🎨</span><strong data-i18n="creative">Creative fun</strong><small data-i18n="creativeDesc">Make, draw & imagine</small><span class="card-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="challenge panel" id="challenge">
+        <div class="panel-top"><span class="panel-icon">🏆</span><div><span class="eyebrow" data-i18n="daily">Daily challenge</span><h3 data-i18n="quickQuiz">A quick brain boost!</h3></div><span class="points">+10 ⭐</span></div>
+        <p class="question" id="question">What is 7 + 5?</p>
+        <div class="answers" id="answers">
+          <button data-answer="10">10</button><button data-answer="12">12</button><button data-answer="13">13</button>
+        </div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+      </article>
+      <article class="rewards panel" id="rewards">
+        <div class="reward-art">🏆</div>
+        <span class="eyebrow" data-i18n="littleWins">Celebrate little wins</span>
+        <h3 data-i18n="rewardsTitle">Your stars are adding up!</h3>
+        <p data-i18n="rewardsText">Complete activities to collect stars and unlock new badges.</p>
+        <div class="star-count"><span>⭐</span> <strong id="starCount">0</strong> <small data-i18n="starsEarned">stars earned in this demo</small></div>
+      </article>
+    </section>
+
+    <section class="parent-panel" id="parents">
+      <div class="parent-icon">👨‍👩‍👧</div>
+      <div><h2 data-i18n="parentTitle">A happy learning journey, with parents by their side.</h2><p data-i18n="parentText">A future parent area can help families follow learning progress and choose age-appropriate activities.</p></div>
+      <span class="coming-soon" data-i18n="comingSoon">Parent tools coming soon</span>
+    </section>
+  </main>
+
+  <footer><img src="assets/brightsteps-logo.png" alt="BrightSteps"><span data-i18n="footer">Learn • Play • Grow — Every step is a bright step.</span><span>© BrightSteps concept</span></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

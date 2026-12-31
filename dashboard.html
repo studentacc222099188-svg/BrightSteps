@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Dashboard | BrightSteps</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">🌈 BrightSteps</a>
+    <button id="logout-button" class="logout-button">Log out</button>
+  </header>
+
+  <main class="dashboard">
+    <section class="welcome">
+      <span class="owl">🦉</span>
+      <div>
+        <h1>Parent Dashboard</h1>
+        <p>Welcome! Let's support every little learning step.</p>
+        <p id="parent-email" class="parent-email"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>👧 Add a child</h2>
+      <p>Create a learning profile for your child.</p>
+
+      <form id="child-form">
+        <label for="child-name">Child's display name</label>
+        <input id="child-name" type="text"
+          maxlength="40" placeholder="For example, Alex" required>
+
+        <label for="child-age">Age group</label>
+        <select id="child-age" required>
+          <option value="">Choose an age group</option>
+          <option value="3-5">3–5 years</option>
+          <option value="6-8">6–8 years</option>
+          <option value="9-12">9–12 years</option>
+        </select>
+
+        <button type="submit" id="add-button">Add child profile</button>
+      </form>
+
+      <p id="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>🌟 Your children's profiles</h2>
+      <a href="children.html" class="dashboard-link">
+  Choose a learner and start learning →
+</a>
+      <p>Choose an age-appropriate learning journey.</p>
+      <div id="children-list">
+        <p>Loading profiles...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    BrightSteps — Growing curious minds, one step at a time.
+  </footer>
+</body>
+</html>
